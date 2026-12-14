@@ -1,26 +1,26 @@
 package components
 
 import (
-	"lightworship/app"
+	"lightworship/style"
 
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 )
 
-func PreviewPane(a *app.App) ui.Element {
+func (a *App) PreviewPane() ui.Element {
 	return ui.Column().Style(
 		s.Grow(44),
 		s.MinWidth(300),
 		s.Height(s.Fill),
-		s.Background(bgPanel),
+		s.Background(style.BgPanel),
 		s.Radius(10),
 		s.BorderWidth(1, 1, 1, 1),
-		s.BorderColor(borderCol),
+		s.BorderColor(style.BorderCol),
 	).Children(func() {
-		ui.Row().Style(sectionHeader).Children(func() {
+		ui.Row().Style(style.SectionHeader).Children(func() {
 			ui.Text(func() string {
 				return "PREVIEW — " + a.Schedule[a.SelectedItem.Get()].Title
-			}).Style(headerLabel)
+			}).Style(style.HeaderLabel)
 			ui.Spacer()
 			ui.Button("Send to Live →").OnClick(a.GoLive)
 		})
@@ -28,7 +28,7 @@ func PreviewPane(a *app.App) ui.Element {
 		ui.Column().Style(s.Width(s.Fill), s.Grow(1), s.Padding(12), s.Gap(10)).Children(func() {
 			for slot := 0; slot < 4; slot++ {
 				sIdx := slot
-				ui.Box().Role(ui.RoleButton).Focusable().Style(cardStyle).OnClick(func() {
+				ui.Box().Role(ui.RoleButton).Focusable().Style(style.CardStyle).OnClick(func() {
 					slides := a.Schedule[a.SelectedItem.Get()].Slides
 					if sIdx < len(slides) {
 						a.PreviewSlide.Set(sIdx)
@@ -44,7 +44,7 @@ func PreviewPane(a *app.App) ui.Element {
 								return "● " + slides[sIdx].Label + " (Staged)"
 							}
 							return slides[sIdx].Label
-						}).Style(s.FontSize(11), s.FontWeight(s.Bold), s.TextColor(accentCol))
+						}).Style(s.FontSize(11), s.FontWeight(s.Bold), s.TextColor(style.AccentCol))
 
 						ui.Text(func() string {
 							slides := a.Schedule[a.SelectedItem.Get()].Slides

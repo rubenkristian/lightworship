@@ -1,25 +1,25 @@
 package components
 
 import (
-	"lightworship/app"
+	"lightworship/style"
 
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 )
 
-func (a *app.App) EditorPane() ui.Element {
+func (a *App) EditorPane() ui.Element {
 	return ui.Column().Style(
 		s.Grow(22),
 		s.MinWidth(220),
 		s.MaxWidth(320),
 		s.Height(s.Fill),
-		s.Background(style.bgPanel),
+		s.Background(style.BgPanel),
 		s.Radius(10),
 		s.BorderWidth(1, 1, 1, 1),
-		s.BorderColor(borderCol),
+		s.BorderColor(style.BorderCol),
 	).Children(func() {
-		ui.Row().Style(sectionHeader).Children(func() {
-			ui.Text("SCHEDULE").Style(headerLabel)
+		ui.Row().Style(style.SectionHeader).Children(func() {
+			ui.Text("SCHEDULE").Style(style.HeaderLabel)
 			ui.Spacer()
 			ui.Textf("%d items", len(a.Schedule)).Style(s.FontSize(11), s.TextColor(s.Palette.TextMuted))
 		})
@@ -35,8 +35,8 @@ func (a *app.App) EditorPane() ui.Element {
 			}
 		})
 
-		ui.Row().Style(sectionHeader, s.BorderWidth(1, 0, 1, 0), s.BorderColor(borderCol)).Children(func() {
-			ui.Text("LIBRARY").Style(headerLabel)
+		ui.Row().Style(style.SectionHeader, s.BorderWidth(1, 0, 1, 0), s.BorderColor(style.BorderCol)).Children(func() {
+			ui.Text("LIBRARY").Style(style.HeaderLabel)
 			ui.Spacer()
 			for _, tab := range []string{"Songs", "Scriptures", "Media"} {
 				t := tab

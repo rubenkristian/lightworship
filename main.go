@@ -1,7 +1,7 @@
 package main
 
 import (
-	"lightworship/app"
+	"lightworship/components"
 	"log"
 
 	"github.com/egoist/mygo"
@@ -9,7 +9,7 @@ import (
 )
 
 func main() {
-	a := app.NewApp()
+	a := components.NewApp()
 	mygo.App.WhenReady(func() {
 		a.Win = mygo.NewWindow(mygo.WindowOptions{
 			Title:             "lightworship",

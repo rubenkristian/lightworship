@@ -1,27 +1,27 @@
 package components
 
 import (
-	"lightworship/app"
+	"lightworship/style"
 
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 )
 
-func LivePane(a *app.App) ui.Element {
+func (a *App) LivePane() ui.Element {
 	return ui.Column().Style(
 		s.Grow(34),
 		s.MinWidth(280),
 		s.MaxWidth(460),
 		s.Height(s.Fill),
-		s.Background(bgPanel),
+		s.Background(style.BgPanel),
 		s.Radius(10),
 		s.BorderWidth(1, 1, 1, 1),
-		s.BorderColor(borderCol),
+		s.BorderColor(style.BorderCol),
 	).Children(func() {
-		ui.Row().Style(sectionHeader).Children(func() {
+		ui.Row().Style(style.SectionHeader).Children(func() {
 			ui.Text(func() string {
 				return "LIVE [" + a.OutputMode.Get() + "]"
-			}).Style(s.FontSize(11), s.FontWeight(s.Bold), s.TextColor(liveCol))
+			}).Style(s.FontSize(11), s.FontWeight(s.Bold), s.TextColor(style.LiveCol))
 			ui.Spacer()
 			ui.Button("◀").OnClick(func() {
 				curr := a.LiveSlide.Get()
@@ -47,9 +47,9 @@ func LivePane(a *app.App) ui.Element {
 				s.Radius(8),
 				s.Align(s.Center),
 				s.Justify(s.Center),
-				s.Background(bgScreen),
+				s.Background(style.BgScreen),
 				s.BorderWidth(2, 2, 2, 2),
-				s.BorderColor(liveCol),
+				s.BorderColor(style.LiveCol),
 			).Children(func() {
 				ui.Text(func() string {
 					switch a.OutputMode.Get() {
@@ -66,11 +66,11 @@ func LivePane(a *app.App) ui.Element {
 			})
 
 			// Clickable Live Lyrics Deck
-			ui.Text("LIVE SLIDES (Click to project)").Style(headerLabel)
+			ui.Text("LIVE SLIDES (Click to project)").Style(style.HeaderLabel)
 			ui.Column().Style(s.Width(s.Fill), s.Grow(1), s.Gap(6)).Children(func() {
 				for slot := 0; slot < 3; slot++ {
 					sIdx := slot
-					ui.Box().Role(ui.RoleButton).Focusable().Style(cardStyle, s.Padding(8, 10)).OnClick(func() {
+					ui.Box().Role(ui.RoleButton).Focusable().Style(style.CardStyle, s.Padding(8, 10)).OnClick(func() {
 						a.SyncLiveSlide(a.LiveItem.Get(), sIdx)
 					}).Children(func() {
 						ui.Text(func() string {
@@ -89,7 +89,7 @@ func LivePane(a *app.App) ui.Element {
 			})
 
 			// Real-time Live Text Editor
-			ui.Text("QUICK LIVE EDIT").Style(headerLabel)
+			ui.Text("QUICK LIVE EDIT").Style(style.HeaderLabel)
 			ui.TextArea(a.LiveText).
 				Placeholder("Edit live lyrics on the fly...").
 				Style(s.Width(s.Fill), s.Height(76)).

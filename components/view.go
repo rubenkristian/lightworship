@@ -1,7 +1,6 @@
-package app
+package components
 
 import (
-	"lightworship/components"
 	"lightworship/style"
 
 	s "github.com/egoist/mygo/style"
@@ -61,9 +60,9 @@ func (a *App) View() {
 
 		// 2. RESPONSIVE 3-COLUMN WORKSPACE
 		ui.Row().Style(s.Width(s.Fill), s.Grow(1), s.Padding(8), s.Gap(8)).Children(func() {
-			components.EditorPane(a)
-			components.PreviewPane(a)
-			components.LivePane(a)
+			a.EditorPane()
+			a.PreviewPane()
+			a.LivePane()
 		})
 	})
 }
