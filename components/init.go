@@ -1,6 +1,8 @@
 package components
 
 import (
+	"os"
+
 	"github.com/egoist/mygo"
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
@@ -31,34 +33,34 @@ type App struct {
 	SearchQuery  *ui.Signal[string]
 }
 
-func NewApp() *App {
-	items := []ServiceItem{
-		{
-			Title:    "Amazing Grace",
-			Category: "Songs",
-			Slides: []Slide{
-				{Label: "Verse 1", Text: "Amazing grace! How sweet the sound\nThat saved a wretch like me"},
-				{Label: "Verse 2", Text: "I once was lost, but now am found\nWas blind, but now I see"},
-				{Label: "Chorus", Text: "My chains are gone, I've been set free\nMy God, my Savior has ransomed me"},
-			},
+func pickAndReadFile(parent *mygo.Window) ([]byte, string, error) {
+	paths, err := mygo.Dialog.Open(mygo.OpenDialogOptions{
+		Parent: parent,
+		Title:  "Select the schedule",
+		Filters: []mygo.FileFilter{
+			{Name: "JSON Files", Extensions: []string{"json"}},
 		},
-		{
-			Title:    "Psalm 23:1-3",
-			Category: "Scriptures",
-			Slides: []Slide{
-				{Label: "Psalm 23:1", Text: "The Lord is my shepherd; I shall not want."},
-				{Label: "Psalm 23:2-3", Text: "He makes me lie down in green pastures.\nHe leads me beside still waters."},
-			},
-		},
-		{
-			Title:    "Welcome & Announcements",
-			Category: "Media",
-			Slides: []Slide{
-				{Label: "Welcome", Text: "WELCOME TO SUNDAY SERVICE\nWe're glad you are here!"},
-				{Label: "Next Steps", Text: "Join a small group this week\nSign up in the lobby"},
-			},
-		},
+	})
+
+	if err != nil {
+		return nil, "", err
 	}
+
+	if len(paths) == 0 {
+		return nil, "", nil
+	}
+
+	data, err := os.ReadFile(paths[0])
+
+	if err != nil {
+		return nil, "", err
+	}
+
+	return data, paths[0], nil
+}
+
+func NewApp() *App {
+	items := []ServiceItem{}
 
 	return &App{
 		Schedule:     items,

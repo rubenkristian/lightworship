@@ -13,10 +13,9 @@ func main() {
 	mygo.App.WhenReady(func() {
 		a.Win = mygo.NewWindow(mygo.WindowOptions{
 			Title:             "lightworship",
-			Width:             1240,
-			Height:            780,
-			MinWidth:          860,
-			MinHeight:         600,
+			Maximized:         true,
+			MinWidth:          1280,
+			MinHeight:         800,
 			StateKey:          "main",
 			TitleBarStyle:     mygo.TitleBarHidden,
 			HideWindowButtons: true,

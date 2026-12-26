@@ -32,6 +32,17 @@ var (
 		s.Background(BgHeader),
 		s.BorderWidth(0, 0, 1, 0),
 		s.BorderColor(BorderCol),
+		s.Radius(10, 10, 0, 0),
+	)
+	SectionFooter = s.Of(
+		s.Width(s.Fill),
+		s.Height(36),
+		s.Padding(0, 14),
+		s.Align(s.Center),
+		s.Background(BgHeader),
+		s.BorderWidth(0, 0, 1, 0),
+		s.BorderColor(BorderCol),
+		s.Radius(0, 0, 10, 10),
 	)
 	HeaderLabel = s.Of(s.FontSize(11), s.FontWeight(s.Bold), s.TextColor(s.Palette.TextMuted))
 	CardStyle   = s.Of(
